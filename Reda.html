@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+    <title>reda mahmoud</title>
+    <meta charset="utf-8">
+    <meta name="description" content="الموقع ده صنع بواسطة رضا محمود ">
+    <meta name="keywords" content="رضا , firstprojest,reda">
+    <meta name="author" content="reda mahmoud">
+
+    <link href="https://fonts.googleapis.com/css2?family=cairo:wght300;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===================================== */
+        /* === dark mode & font refresh (حذااب) === */
+        /* ===================================== */
+        body {
+            /* sleek dark background */
+            font-family: 'cairo', sans-serif;
+            background-color: #14143f;
+            /* deep dark blue */
+            color: #e0e0e0;
+            /* light gray text */
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+            direction: rtl;
+            /* right-to-left for arabic */
+        }
+
+        /* center the main content on the page */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #343449;
+            /* slightly lighter dark background for content */
+            padding: 30px 50px;
+            border-radius: 15px;
+            /* more pronounced rounded corners */
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            /* stronger shadow for depth */
+        }
+
+        /* style for the main heading (defining myself) */
+        h1 {
+            color: #00bcd4;
+            /* cyan/turquoise for a vibrant accent */
+            text-align: center;
+            margin-bottom: 5px;
+            padding-top: 10px;
+            font-weight: 800;
+            /* extra bold */
+            letter-spacing: 2px;
+        }
+
+        /* style for sub-headings (hello, my name is reda) */
+        h3 {
+            color: #a3ffac;
+            /* bright green for contrast */
+            margin-top: 30px;
+            margin-bottom: 15px;
+            text-align: right;
+            font-weight: 600;
+        }
+
+        /* style for horizontal rules - modern gradient separator */
+        hr {
+            border: none;
+            height: 2px;
+            background: linear-gradient(to right, #1a1a2e, #00bcd4, #1a1a2e);
+            /* cyan glow effect */
+            margin: 30px 0;
+            opacity: 0.7;
+        }
+
+        /* style for all paragraphs */
+        p {
+            margin-bottom: 20px;
+            text-align: justify;
+            font-weight: 300;
+            /* light weight for elegance */
+        }
+
+        /* style for emphasized text (italic) */
+        i {
+            color: #ff5e5e;
+            /* bright red for strong emphasis */
+            font-style: normal;
+            font-weight: 600;
+            background-color: rgba(255, 94, 94, 0.1);
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+
+        /* style for underlined text */
+        u {
+            text-decoration: none;
+            border-bottom: 3px solid #ffeb3b;
+            /* vibrant yellow border */
+            padding-bottom: 3px;
+            font-weight: 600;
+        }
+
+        /* style for strong text (shukran) */
+        strong {
+            color: #ffffff;
+            /* white text */
+            font-size: 1.2em;
+            padding: 5px 10px;
+            /* gradient border for the final thanks */
+            border: 2px solid transparent;
+            border-image: linear-gradient(45deg, #00bcd4, #a3ffac) 1;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        strong:hover {
+            background-color: rgba(0, 188, 212, 0.1);
+        }
+
+        /* style for images */
+        img {
+            border: 4px solid #3e405a;
+            /* border color harmonized with the dark theme */
+            border-radius: 10px;
+            margin: 15px;
+            transition: transform 0.4s ease-in-out, box-shadow 0.4s ease-in-out;
+        }
+
+        img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 15px rgba(0, 188, 212, 0.8);
+            /* cyan glow on hover */
+            border-color: #00bcd4;
+        }
+
+        /* container for the images to manage layout */
+        .image-gallery {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        /* style for the audio element */
+        audio {
+            display: block;
+            width: 100%;
+            margin: 30px 0;
+            filter: invert(80%) hue-rotate(180deg);
+            /* make the player look better on a dark background */
+        }
+
+        /* --- hobbies section styles (new) --- */
+        .hobbies-section {
+            padding: 25px;
+            margin-top: 40px;
+            background: linear-gradient(135deg, #343449, #252640);
+            /* similar to container but with more contrast */
+            border-radius: 12px;
+            text-align: right;
+            border-right: 5px solid #00bcd4;
+            /* cyan accent bar on the right */
+        }
+
+        .hobbies-section h2 {
+            color: #00bcd4;
+            /* cyan/turquoise for the hobbies heading */
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 3px dashed #3e405a;
+            padding-bottom: 10px;
+            font-weight: 800;
+            display: inline-block;
+        }
+
+        .hobbies-section ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        .hobbies-section li {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            color: #e0e0e0;
+            /* light text for list items */
+            padding-right: 25px;
+            position: relative;
+        }
+
+        .hobbies-section li::before {
+            content: '⚽';
+            /* football icon as bullet */
+            color: #ffeb3b;
+            /* yellow color for the icon */
+            font-size: 1.2em;
+            position: absolute;
+            right: 0;
+            top: 0;
+        }
+
+        .hobbies-section li:nth-child(2)::before {
+            content: '💻';
+            /* computer icon for programming */
+        }
+
+        /* --- contact section styles (تم التعديل) --- */
+        .contact-section {
+            padding: 25px;
+            margin-top: 40px;
+            background: linear-gradient(135deg, #3e405a, #252640);
+            /* subtle gradient background */
+            border-radius: 12px;
+            text-align: right;
+            border-left: 5px solid #ff5e5e;
+            /* red accent bar */
+            display: flex;
+            /* use flexbox for layout */
+            flex-wrap: wrap;
+            /* allow items to wrap on smaller screens */
+            align-items: flex-start;
+            /* align items to the start (top) */
+        }
+
+        .contact-section h2 {
+            color: #ff5e5e;
+            /* bright red for the contact heading */
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 3px dashed #3e405a;
+            padding-bottom: 10px;
+            font-weight: 800;
+            display: inline-block;
+            width: 100%;
+            /* make heading take full width */
+        }
+
+        /* *[تعديل جديد]* - لجعل الصورتين متجاورتين مع مسافة بينهما وتوزيعهما */
+        .contact-image {
+            flex: 0 0 auto;
+            /* don't grow or shrink, take auto width */
+            /* Removed margin-left to allow full width for spacing */
+            text-align: center;
+            max-width: 100%;
+            /* Allow full width */
+            display: flex;
+            justify-content: space-between;
+            /* Distribute items with space between them */
+            align-items: center;
+            width: 100%; /* Ensure it takes full available width */
+            margin-bottom: 20px; /* Add some space below the images */
+        }
+
+        /* *[تعديل جديد]* - نمط كل صورة داخل حاوية التواصل */
+        .contact-image img {
+            width: 120px; /* Fixed width for consistent size */
+            height: 120px; /* Fixed height for consistent size */
+            object-fit: cover; /* Crop image to fit */
+            border-radius: 50%;
+            /* make it round */
+            border: 3px solid #ffeb3b;
+            /* yellow border for emphasis */
+            box-shadow: 0 0 10px rgba(255, 235, 59, 0.5);
+            /* soft glow */
+            margin: 0;
+            /* Reset margin */
+            transition: transform 0.4s ease-in-out, box-shadow 0.4s ease-in-out;
+        }
+
+        .contact-details-wrapper {
+            flex: 1;
+            /* take remaining space */
+            min-width: 250px;
+            /* ensure it doesn't get too small */
+            margin-right: 20px; /* Add space between text and images (when images are on the left) */
+        }
+
+        .contact-info a {
+            color: #a3ffac;
+            /* bright green link color */
+            text-decoration: none;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 12px;
+            padding: 5px;
+            border-radius: 5px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .contact-info a:hover {
+            color: #252640;
+            /* dark text on hover */
+            background-color: #a3ffac;
+            /* bright green background on hover */
+            text-decoration: none;
+        }
+
+        .contact-info span {
+            font-weight: 300;
+            color: #e0e0e0;
+            margin-left: 10px;
+        }
+
+        .personal-message {
+            margin-top: 25px;
+            padding: 15px;
+            border-top: 1px dashed #00bcd4;
+            font-size: 1.1em;
+            line-height: 1.7;
+            color: #e0e0e0;
+            background-color: rgba(0, 188, 212, 0.05);
+            border-radius: 8px;
+            width: 100%;
+            /* make it take full width */
+        }
+
+        /* responsive adjustments for smaller screens (تم التعديل) */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 20px;
+            }
+
+            /* استثناء صور التواصل من العرض الكامل على الشاشات الصغيرة */
+            .image-gallery img {
+                width: 100% !important;
+                height: auto;
+                display: block;
+                margin: 10px 0;
+            }
+
+            .contact-section {
+                flex-direction: column;
+                /* stack items vertically */
+                align-items: center;
+                /* center items when stacked */
+            }
+
+            .contact-image {
+                margin-left: 0;
+                margin-bottom: 20px;
+                max-width: 100%;
+                /* تأخذ عرض أكبر في الشاشات الصغيرة */
+                justify-content: space-around; /* Distribute with space around on small screens */
+            }
+
+            /* *[تم التعديل]* - حجم الصورتين في الشاشات الصغيرة */
+            .contact-image img {
+                width: 90px; /* Adjust size for small screens */
+                height: 90px;
+            }
+
+            .contact-details-wrapper {
+                width: 100%;
+                text-align: center;
+                margin-right: 0; /* Remove right margin on small screens */
+            }
+
+            .contact-info a {
+                text-align: center;
+                padding-right: 0;
+            }
+
+            .contact-info span {
+                display: block;
+                margin-left: 0;
+                margin-bottom: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>defining myself</h1>
+        <hr>
+
+        <h3>hello,my name is <i>reda</i> ,iam 16 years old.i love computer very much</h3>
+        <p>,so i decide to learn <u>web programming</u> .this is my first project.</p>
+
+        <div class="image-gallery">
+            <img width="300" src="retouch_٢٠٢٥٠٦١٧١٩٠٧٣٣١٢.jpg" alt="my picture">
+            <img width="300" src="retouch_٢٠٢٥٠٦١٧١٩٥٥٢٦٣٦.jpg" alt="my picture">
+            <img width="330" src="img-20250116-wa0008.jpg" alt="my picture">
+        </div>
+
+        <p>بالتاكيد مجال برمجة الويب من افضل تخصصات البرمجه <i>that is why</i> قررت اني اتعلم واكتشف اكتر في مجال البرمجة</p>
+        <p>وبالتحديد ركزت علي مجال <i>web programming</i></p>
+        <hr>
+        <p>بدات ابدا افهم الاول يعني ايه اصلا برمجه لحد ما فهمت بحمد الله وبدات افهم اكتر ان فيه</p>
+        <p>مجالات كتير للبرمجه بدات اختار المجال المناسب ليا وايه انا اقدر اطور من نفسي فيه لحد ما بحثت كويس وا حبيت مجال <i>web
+                programming</i></p>
+        <p>اتعلمت كل حاجه في المجال لحد الحمد لله ما قدرت اصمم موقع وده اول موقع انا صممتو اتمني يي يكون كويس بدون اي اخطاء
+            <strong>وشكراااا</strong>
+        </p>
+        <hr>
+
+        <audio controls>
+            <source src="سورة الفلق مشاري راشد العفاسي من صلاة التراويح والقيام كاليفورنيا 1430هـ - 2009م.mp3"
+                type="audio/mpeg">
+        </audio>
+
+        <div class="hobbies-section">
+            <h2>هواياتي واهتماماتي</h2>
+            <p>
+                عالمي لا يقتصر فقط على الأكواد والشاشات! لدي شغفان أساسيان يشكلان جزءًا كبيرًا من اهتماماتي ويوازنان بين الجهد الذهني والبدني.
+            </p>
+            <ul>
+                <li>كرة القدم: <u>أحب</u> اللعب ومشاهدة المباريات، فهي رياضة تمنحني طاقة وحماسًا.</li>
+                <li>الحاسوب والبرمجة: هذا هو عشقي الأول، حيث أجد متعة لا تضاهى في بناء الأشياء من الصفر، وتطوير مهاراتي في <i>web programming</i> باستمرار.</li>
+            </ul>
+        </div>
+        <hr>
+        <div class="contact-section">
+            <h2>تواصل معي</h2>
+            <div class="contact-image">
+                <img src="file_00000000ec6461f5a93a19cb45bd0150.png" alt="صورة للتواصل">
+                <img src="file_00000000ec6461f5a93a19cb45bd0150.png" alt="صورة إضافية للتواصل">
+            </div>
+            <div class="contact-details-wrapper">
+                <div class="contact-info">
+                    <a href="mailto:#">redaa12gcxx4gmail.com <span>:البريد الإلكتروني</span></a>
+                    <a href="https://www.facebook.com/share/1cxtpxittx/"> <span>:حساب الفيس بوك</span></a>
+                    <a href="#">01229591023 <span>:رقم الهاتف (للتواصل)</span></a>
+                </div>
+            </div>
+
+            <p class="personal-message">
+                عمري 16 سنة فقط، ولكني لا أرى في العمر عائقًا أمام التعلم والتطور! كل سطر كود أكتبه اليوم هو خطوة نحو بناء مستقبل احترافي في عالم برمجة الويب. شغفي هو محركي، وكل مشروع جديد هو تحدٍ يلهمني لأصبح أفضل. إذا كنت تبحث عن طاقة شابة، وإصرار على النجاح، ورؤية جديدة، فأنا متحمس دائمًا للتواصل وتبادل الخبرات والأفكار!
+            </p>
+        </div>
+    </div>
+</body>
+
+</html>
